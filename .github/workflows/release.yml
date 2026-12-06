@@ -1,0 +1,46 @@
+name: Release NeuroBook Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (for vue-tsc typecheck)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build plugin
+        run: bun run build
+
+      - name: Package dist archive
+        run: |
+          PLUGIN_NAME=$(node -p "require('./package.json').name")
+          VERSION=${GITHUB_REF_NAME#v}
+          cd dist
+          zip -r "../${PLUGIN_NAME}-v${VERSION}-dist.zip" .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*-dist.zip"
+          generate_release_notes: true

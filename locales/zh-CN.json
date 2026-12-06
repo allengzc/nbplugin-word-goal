@@ -1,0 +1,34 @@
+{
+    "manifest": {
+        "displayName": "Nb Word Goal"
+    },
+    "settingsSections": {
+        "main": {
+            "title": "Nb Word Goal",
+            "groups": {
+                "basic": {
+                    "title": "基本"
+                }
+            }
+        }
+    },
+    "settings": {
+        "greeting": {
+            "title": "问候语"
+        }
+    },
+    "views": {
+        "hello": {
+            "title": "Nb Word Goal"
+        }
+    },
+    "commands": {
+        "say-hello": {
+            "title": "Nb Word Goal：打个招呼"
+        }
+    },
+    "hello": {
+        "count_other": "已经打过 {{count}} 次招呼",
+        "sayHello": "打个招呼"
+    }
+}

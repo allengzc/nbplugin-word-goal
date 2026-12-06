@@ -1,0 +1,35 @@
+{
+    "manifest": {
+        "displayName": "Nb Word Goal"
+    },
+    "settingsSections": {
+        "main": {
+            "title": "Nb Word Goal",
+            "groups": {
+                "basic": {
+                    "title": "Basic"
+                }
+            }
+        }
+    },
+    "settings": {
+        "greeting": {
+            "title": "Greeting"
+        }
+    },
+    "views": {
+        "hello": {
+            "title": "Nb Word Goal"
+        }
+    },
+    "commands": {
+        "say-hello": {
+            "title": "Nb Word Goal: Say hello"
+        }
+    },
+    "hello": {
+        "count_one": "Said hello {{count}} time",
+        "count_other": "Said hello {{count}} times",
+        "sayHello": "Say hello"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "publisher": "allengzc",
+    "name": "nb-word-goal",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "l10n": {
+        "source": "zh-CN"
+    },
+    "scripts": {
+        "build": "nbooke build --clean",
+        "dev": "nbooke build --clean --dev",
+        "typecheck": "vue-tsc --noEmit"
+    },
+    "devDependencies": {
+        "@notnotype/nb-plugin-sdk": "^0.19.2",
+        "typebox": "^1.3.6",
+        "typescript": "^6.0.3",
+        "vue": "^3.5.24",
+        "vue-tsc": "^3.3.7"
+    }
+}
